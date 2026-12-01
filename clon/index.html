@@ -3,17 +3,140 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
+    <title>Bitácora Estudiantil · Foro académico</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BE</span>
+          <span>Bitácora Estudiantil</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Navegación principal">
+          <button type="button" class="nav-btn is-active" data-view-target="inicio">
+            Inicio
+          </button>
+          <button type="button" class="nav-btn" data-view-target="listado">
+            Preguntas
+          </button>
+          <button type="button" class="nav-btn" data-view-target="detalle">
+            Detalle
+          </button>
+        </nav>
+      </div>
     </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
+
+    <main class="container">
+      <!-- Pantalla 1 de 3: Inicio -->
+      <section id="vista-inicio" aria-labelledby="titulo-inicio">
+        <div class="hero-card">
+          <h1 id="titulo-inicio">Bitácora Estudiantil</h1>
+          <p>
+            Espacio colaborativo de consulta académica para resolver dudas de estudio,
+            comparar apuntes y apoyar a otros estudiantes por materia.
+          </p>
+          <button type="button" class="btn-primary" id="btn-ir-preguntas">
+            Ver preguntas
+          </button>
+        </div>
+
+        <div class="grid-highlights">
+          <article class="info-box">
+            <h2>Temas por asignatura</h2>
+            <p>
+              Explora preguntas organizadas por materias para encontrar explicaciones
+              rápidas antes de exámenes o entregas.
+            </p>
+          </article>
+          <article class="info-box">
+            <h2>Votos y claridad</h2>
+            <p>
+              Destaca las respuestas más útiles y redacta aportes claros paso a paso.
+            </p>
+          </article>
+          <article class="info-box">
+            <h2>Lectura adaptable</h2>
+            <p>
+              Pensado para verse bien tanto en pantallas angostas (375 px) como en
+              escritorio (1280 px).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pantalla 2 de 3: Listado -->
+      <section id="vista-listado" class="is-hidden" aria-labelledby="titulo-listado">
+        <h1 id="titulo-listado">Preguntas recientes</h1>
+
+        <div class="toolbar">
+          <label for="buscador-preguntas" class="is-hidden">Buscar pregunta</label>
+          <input
+            type="search"
+            id="buscador-preguntas"
+            placeholder="Buscar por palabra clave o tema..."
+          />
+
+          <label for="filtro-etiqueta" class="is-hidden">Filtrar por materia</label>
+          <select id="filtro-etiqueta">
+            <option value="todas">Todas las materias</option>
+            <option value="programacion">programacion</option>
+            <option value="redes">redes</option>
+            <option value="calculo">calculo</option>
+            <option value="auditoria">auditoria</option>
+          </select>
+
+          <label for="orden-preguntas" class="is-hidden">Ordenar preguntas</label>
+          <select id="orden-preguntas">
+            <option value="recientes">Más recientes</option>
+            <option value="votos">Más votadas</option>
+            <option value="respuestas">Más respondidas</option>
+          </select>
+        </div>
+
+        <div id="contenedor-preguntas" class="question-list"></div>
+      </section>
+
+      <!-- Pantalla 3 de 3: Detalle -->
+      <section id="vista-detalle" class="is-hidden" aria-labelledby="titulo-detalle">
+        <button type="button" class="btn-secondary" id="btn-volver-listado">
+          ← Volver a preguntas
+        </button>
+
+        <article id="contenedor-detalle" class="detail-card" style="margin-top: 1rem;"></article>
+
+        <h2 id="titulo-detalle">Respuestas (<span id="contador-respuestas">0</span>)</h2>
+        <div id="contenedor-respuestas"></div>
+
+        <form id="form-respuesta" class="reply-form">
+          <h3>Agregar una respuesta</h3>
+          <div>
+            <label for="autor-respuesta">Nombre o alias</label>
+            <input
+              type="text"
+              id="autor-respuesta"
+              placeholder="Ej. Estudiante de ingeniería"
+              required
+            />
+          </div>
+          <div>
+            <label for="texto-respuesta">Tu respuesta</label>
+            <textarea
+              id="texto-respuesta"
+              rows="4"
+              placeholder="Escribe aquí tu explicación..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Publicar respuesta</button>
+        </form>
+      </section>
     </main>
-    <footer></footer>
-    <script src="./main.js"></script>
+
+    <footer class="site-footer">
+      Bitácora Estudiantil · HTML, CSS y JavaScript puro (UTF-8).
+    </footer>
+
+    <script src="./main.js" defer></script>
   </body>
 </html>

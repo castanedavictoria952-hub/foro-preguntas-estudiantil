@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitácora Estudiantil · Detalle de pregunta</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BE</span>
+          <span>Bitácora Estudiantil</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Navegación principal">
+          <a class="nav-btn" href="./index.html">Inicio</a>
+          <a class="nav-btn" href="./listado.html">Preguntas</a>
+          <a class="nav-btn is-active" href="./detalle.html">Detalle</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section aria-labelledby="titulo-detalle">
+        <a class="btn-secondary" href="./listado.html">← Volver a preguntas</a>
+
+        <article id="contenedor-detalle" class="detail-card" style="margin-top: 1rem;"></article>
+
+        <h2 id="titulo-detalle">Respuestas (<span id="contador-respuestas">0</span>)</h2>
+        <div id="contenedor-respuestas"></div>
+
+        <form id="form-respuesta" class="reply-form">
+          <h3>Agregar una respuesta</h3>
+          <div>
+            <label for="autor-respuesta">Nombre o alias</label>
+            <input
+              type="text"
+              id="autor-respuesta"
+              placeholder="Ej. Estudiante de ingeniería"
+              required
+            />
+          </div>
+          <div>
+            <label for="texto-respuesta">Tu respuesta</label>
+            <textarea
+              id="texto-respuesta"
+              rows="4"
+              placeholder="Escribe aquí tu explicación..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Publicar respuesta</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Bitácora Estudiantil · HTML, CSS y JavaScript puro (UTF-8).
+    </footer>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>

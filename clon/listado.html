@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitácora Estudiantil · Preguntas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BE</span>
+          <span>Bitácora Estudiantil</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Navegación principal">
+          <a class="nav-btn" href="./index.html">Inicio</a>
+          <a class="nav-btn is-active" href="./listado.html">Preguntas</a>
+          <a class="nav-btn" href="./detalle.html">Detalle</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section aria-labelledby="titulo-listado">
+        <h1 id="titulo-listado">Preguntas recientes</h1>
+
+        <div class="toolbar">
+          <label for="buscador-preguntas" class="is-hidden">Buscar pregunta</label>
+          <input
+            type="search"
+            id="buscador-preguntas"
+            placeholder="Buscar por palabra clave o tema..."
+          />
+
+          <label for="filtro-etiqueta" class="is-hidden">Filtrar por materia</label>
+          <select id="filtro-etiqueta">
+            <option value="todas">Todas las materias</option>
+            <option value="programacion">programacion</option>
+            <option value="redes">redes</option>
+            <option value="calculo">calculo</option>
+            <option value="auditoria">auditoria</option>
+          </select>
+
+          <label for="orden-preguntas" class="is-hidden">Ordenar preguntas</label>
+          <select id="orden-preguntas">
+            <option value="recientes">Más recientes</option>
+            <option value="votos">Más votadas</option>
+            <option value="respuestas">Más respondidas</option>
+          </select>
+        </div>
+
+        <div id="contenedor-preguntas" class="question-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Bitácora Estudiantil · HTML, CSS y JavaScript puro (UTF-8).
+    </footer>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>
