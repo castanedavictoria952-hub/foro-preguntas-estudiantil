@@ -1,4 +1,4 @@
-# PRD · <Nombre de tu producto>
+# PRD · <Bitácora Estudiantil>
 
 > Documento de requisitos del producto (Product Requirements Document).
 > Complétalo en el Sprint 0 (historia H0.3) y pide la aprobación del profesor en un Issue.
@@ -56,13 +56,13 @@ Lo que NO vas a construir.
 ## 6. Requisitos funcionales
 
 | ID    | Requisito                                                                                    | Prioridad (alta, media, baja) |
-| ----- | -------------------------------------------------------------------------------------------- | ----------------------------- |
+| ----- | -------------------------------------------------------------------------------------------- | ----------------------------- | --- |
 | RF-01 | Crear, listar y consultar el detalle de preguntas estudiantiles con título, cuerpo y autor.  | alta                          |
 | RF-02 | Publicar respuestas dentro de una pregunta existente.                                        | alta                          |
 | RF-03 | Permitir al autor de una pregunta marcar una respuesta como solución aceptada.               | alta                          |
 | RF-04 | Emitir votos positivos o negativos en preguntas y respuestas para calcular su puntuación.    | media                         |
 | RF-05 | Asociar etiquetas temáticas a cada pregunta y filtrar el listado por etiqueta.               | media                         |
-| RF-06 | Buscar preguntas por palabras clave y ordenar los resultados por votos o actividad reciente. | alta                          |
+| RF-06 | Buscar preguntas por palabras clave y ordenar los resultados por votos o actividad reciente. | alta                          |     |
 
 ## 7. Requisitos no funcionales
 
@@ -74,46 +74,70 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Diagrama entidad-relación y tablas PostgreSQL con tipos, claves primarias/foráneas y restricciones (`NOT NULL`, `UNIQUE`, `CHECK`).
+Incluye la relación **muchos a muchos (N:M)** entre preguntas y etiquetas materializada mediante la tabla puente `QUESTION_TAGS`.
 
 ```mermaid
 erDiagram
-  QUESTION ||--o{ ANSWER : tiene
-  QUESTION ||--o{ VOTE : recibe
-  ANSWER ||--o{ VOTE : recibe
-  QUESTION }o--o{ TAG : clasifica_con
-  QUESTION {
-    int id PK
-    text titulo
-    text cuerpo
-    text autor
-    int votos
-    timestamptz creado_en
-    timestamptz actualizado_en
-  }
-  ANSWER {
-    int id PK
-    int question_id FK
-    text cuerpo
-    text autor
-    boolean aceptada
-    int votos
-    timestamptz creado_en
-  }
-  VOTE {
-    int id PK
-    int question_id FK
-    int answer_id FK
-    int valor
-    text votante
-    timestamptz creado_en
-  }
-  TAG {
-    int id PK
-    text nombre UK
-  }
+USERS ||--o{ QUESTIONS : publica
+USERS ||--o{ ANSWERS : responde
+USERS ||--o{ VOTES : emite
+QUESTIONS ||--o{ ANSWERS : tiene
+QUESTIONS ||--o{ VOTES : recibe
+ANSWERS ||--o{ VOTES : recibe
+QUESTIONS ||--o{ QUESTION_TAGS : clasifica
+TAGS ||--o{ QUESTION_TAGS : agrupa
 
+    USERS {
+        int id PK
+        text nombre "NOT NULL"
+        text correo "UNIQUE, NOT NULL"
+        text carrera "NOT NULL"
+        timestamptz creado_en "NOT NULL"
+    }
+
+    QUESTIONS {
+        int id PK
+        int user_id FK "NOT NULL"
+        text titulo "NOT NULL, CHECK(length >= 10)"
+        text cuerpo "NOT NULL"
+        text estado "NOT NULL, CHECK(open|answered|closed)"
+        int votos "NOT NULL, DEFAULT 0"
+        timestamptz creado_en "NOT NULL"
+        timestamptz actualizado_en "NOT NULL"
+    }
+
+    ANSWERS {
+        int id PK
+        int question_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        text cuerpo "NOT NULL"
+        boolean aceptada "NOT NULL, DEFAULT false"
+        int votos "NOT NULL, DEFAULT 0"
+        timestamptz creado_en "NOT NULL"
+    }
+
+    VOTES {
+        int id PK
+        int user_id FK "NOT NULL"
+        int question_id FK "NULL"
+        int answer_id FK "NULL"
+        int valor "NOT NULL, CHECK(-1 o 1)"
+        timestamptz creado_en "NOT NULL"
+    }
+
+    TAGS {
+        int id PK
+        text nombre "UNIQUE, NOT NULL"
+        text slug "UNIQUE, NOT NULL"
+    }
+
+    QUESTION_TAGS {
+        int question_id PK, FK
+        int tag_id PK, FK
+    }
+
+```
 
 ## 9. Reto técnico distintivo
 
@@ -122,4 +146,3 @@ El que te tocó en el catálogo y cómo piensas resolverlo.
 ## 10. Riesgos y preguntas abiertas
 
 -
-```
