@@ -1,12 +1,2 @@
-export type QuestionStatus = 'open' | 'answered' | 'closed';
-
-export interface Question {
-  id: number;
-  userId: number;
-  titulo: string;
-  cuerpo: string;
-  estado: QuestionStatus;
-  votos: number;
-  creadoEn: string;
-  actualizadoEn: string;
-}
+export type { CreateQuestionInput, Question, QuestionStatus } from '../shared/contracts.ts';
+export { createQuestionInputSchema, questionSchema, questionStatusSchema } from '../shared/contracts.ts';

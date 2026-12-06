@@ -1,10 +1,2 @@
-export type VoteValue = -1 | 1;
-
-export interface Vote {
-  id: number;
-  userId: number;
-  questionId: number | null;
-  answerId: number | null;
-  valor: VoteValue;
-  creadoEn: string;
-}
+export type { CreateVoteInput, Vote, VoteValue } from '../shared/contracts.ts';
+export { createVoteInputSchema, voteSchema, voteValueSchema } from '../shared/contracts.ts';
