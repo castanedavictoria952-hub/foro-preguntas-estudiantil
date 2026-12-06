@@ -1,9 +1,2 @@
-export interface Answer {
-  id: number;
-  questionId: number;
-  userId: number;
-  cuerpo: string;
-  aceptada: boolean;
-  votos: number;
-  creadoEn: string;
-}
+export type { Answer, CreateAnswerInput } from '../shared/contracts.ts';
+export { answerSchema, createAnswerInputSchema } from '../shared/contracts.ts';
