@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
+import { createQuestionRouter } from '../questions/question.routes.ts';
 import type { Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
 
@@ -35,6 +36,7 @@ export function createApp({ pool }: { pool: Pool }) {
   });
 
   // Una línea por funcionalidad. En H5.1 aquí se registra /api/questions.
+  app.use('/api/questions', createQuestionRouter(pool));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
