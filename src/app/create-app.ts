@@ -8,6 +8,7 @@ import { ZodError } from 'zod';
 import { createQuestionRouter } from '../questions/question.routes.ts';
 import type { Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
+import type { OperationLog } from '../shared/operation-log.ts';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
@@ -20,7 +21,13 @@ const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ error: 'Error interno del servidor' });
 };
 
-export function createApp({ pool }: { pool: Pool }) {
+export function createApp({
+  pool,
+  operationLog,
+}: {
+  pool: Pool;
+  operationLog?: OperationLog;
+}) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
@@ -29,6 +36,45 @@ export function createApp({ pool }: { pool: Pool }) {
     logger.debug(`${req.method} ${req.url}`);
     next();
   });
+
+  if (operationLog) {
+    app.use((req, res, next) => {
+      const writeMethods = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+      if (!writeMethods.has(req.method)) {
+        next();
+        return;
+      }
+
+      res.on('finish', () => {
+        if (res.statusCode >= 200 && res.statusCode < 400) {
+          const cleanPath = req.originalUrl.split('?')[0];
+          const segments = cleanPath.replace(/^\/api\/?/, '').split('/').filter(Boolean);
+          const entity = segments[0] ?? 'unknown';
+          const maybeId = segments[1] !== undefined ? Number(segments[1]) : undefined;
+          const id = maybeId !== undefined && Number.isInteger(maybeId) ? maybeId : undefined;
+
+          const actionByMethod: Record<string, string> = {
+            POST: 'create',
+            PUT: 'update',
+            PATCH: 'update',
+            DELETE: 'delete',
+          };
+
+          void operationLog
+            .write({
+              action: actionByMethod[req.method] ?? req.method.toLowerCase(),
+              entity,
+              ...(id !== undefined ? { id } : {}),
+            })
+            .catch((err) => {
+              logger.error('Error escribiendo en operation-log', err);
+            });
+        }
+      });
+
+      next();
+    });
+  }
 
   app.get('/api/health', async (_req, res) => {
     await pool.query('SELECT 1');

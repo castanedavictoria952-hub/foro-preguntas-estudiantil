@@ -10,24 +10,96 @@
 //
 // Criterio de aceptación: búsqueda en tiempo constante promedio con 10.000 registros.
 
+type HashEntry<V> = [string, V];
+
 export class HashTable<V> {
-  set(_key: string, _value: V): void {
-    throw new Error('Pendiente: H3.4');
+  #buckets: Array<Array<HashEntry<V>>>;
+  #size = 0;
+  readonly #loadFactorThreshold = 0.75;
+
+  constructor(initialCapacity = 64) {
+    const capacity = Math.max(8, initialCapacity);
+    this.#buckets = Array.from({ length: capacity }, () => []);
   }
 
-  get(_key: string): V | undefined {
-    throw new Error('Pendiente: H3.4');
+  #hash(key: string, bucketCount: number): number {
+    let hash = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      hash ^= key.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0) % bucketCount;
   }
 
-  has(_key: string): boolean {
-    throw new Error('Pendiente: H3.4');
+  #rehash(): void {
+    const newCapacity = this.#buckets.length * 2;
+    const nextBuckets: Array<Array<HashEntry<V>>> = Array.from(
+      { length: newCapacity },
+      () => [],
+    );
+
+    for (const bucket of this.#buckets) {
+      for (const [key, value] of bucket) {
+        const index = this.#hash(key, newCapacity);
+        nextBuckets[index].push([key, value]);
+      }
+    }
+
+    this.#buckets = nextBuckets;
   }
 
-  delete(_key: string): boolean {
-    throw new Error('Pendiente: H3.4');
+  set(key: string, value: V): void {
+    const index = this.#hash(key, this.#buckets.length);
+    const bucket = this.#buckets[index];
+
+    for (const entry of bucket) {
+      if (entry[0] === key) {
+        entry[1] = value;
+        return;
+      }
+    }
+
+    bucket.push([key, value]);
+    this.#size++;
+
+    if (this.#size / this.#buckets.length > this.#loadFactorThreshold) {
+      this.#rehash();
+    }
+  }
+
+  get(key: string): V | undefined {
+    const index = this.#hash(key, this.#buckets.length);
+    const bucket = this.#buckets[index];
+
+    for (const [entryKey, entryValue] of bucket) {
+      if (entryKey === key) {
+        return entryValue;
+      }
+    }
+
+    return undefined;
+  }
+
+  has(key: string): boolean {
+    return this.get(key) !== undefined;
+  }
+
+  delete(key: string): boolean {
+    const index = this.#hash(key, this.#buckets.length);
+    const bucket = this.#buckets[index];
+
+    for (let i = 0; i < bucket.length; i++) {
+      if (bucket[i][0] === key) {
+        bucket.splice(i, 1);
+        this.#size--;
+        return true;
+      }
+    }
+
+    return false;
   }
 
   get size(): number {
-    throw new Error('Pendiente: H3.4');
+    return this.#size;
   }
 }

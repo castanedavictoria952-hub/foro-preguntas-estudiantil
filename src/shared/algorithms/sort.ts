@@ -27,12 +27,63 @@ export function bubbleSort<T>(items: readonly T[], compare: Compare<T>): T[] {
   return result;
 }
 
-/** Historia H4.1 · Mergesort. O(n log n) y estable. Escríbelo a mano. */
-export function mergeSort<T>(_items: readonly T[], _compare: Compare<T>): T[] {
-  throw new Error('Pendiente: H4.1');
+/** Historia H4.1 · Mergesort. O(n log n) y estable. */
+export function mergeSort<T>(items: readonly T[], compare: Compare<T>): T[] {
+  if (items.length <= 1) {
+    return [...items];
+  }
+
+  const mid = Math.floor(items.length / 2);
+  const left = mergeSort(items.slice(0, mid), compare);
+  const right = mergeSort(items.slice(mid), compare);
+
+  const merged: T[] = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < left.length && j < right.length) {
+    const leftItem = left[i] as T;
+    const rightItem = right[j] as T;
+    if (compare(leftItem, rightItem) <= 0) {
+      merged.push(leftItem);
+      i++;
+    } else {
+      merged.push(rightItem);
+      j++;
+    }
+  }
+
+  while (i < left.length) {
+    merged.push(left[i++] as T);
+  }
+  while (j < right.length) {
+    merged.push(right[j++] as T);
+  }
+
+  return merged;
 }
 
-/** Historia H4.1 · Quicksort. O(n log n) en promedio. Escríbelo a mano. */
-export function quickSort<T>(_items: readonly T[], _compare: Compare<T>): T[] {
-  throw new Error('Pendiente: H4.1');
+/** Historia H4.1 · Quicksort. O(n log n) en promedio, con partición de 3 vías. */
+export function quickSort<T>(items: readonly T[], compare: Compare<T>): T[] {
+  if (items.length <= 1) {
+    return [...items];
+  }
+
+  const pivot = items[Math.floor(items.length / 2)] as T;
+  const less: T[] = [];
+  const equal: T[] = [];
+  const greater: T[] = [];
+
+  for (const item of items) {
+    const cmp = compare(item, pivot);
+    if (cmp < 0) {
+      less.push(item);
+    } else if (cmp > 0) {
+      greater.push(item);
+    } else {
+      equal.push(item);
+    }
+  }
+
+  return [...quickSort(less, compare), ...equal, ...quickSort(greater, compare)];
 }
